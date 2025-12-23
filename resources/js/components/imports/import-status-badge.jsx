@@ -1,0 +1,35 @@
+import { Badge } from '@/components/ui/badge';
+import { ImportStatusEnum, getImportStatusLabel } from '@/enums/ImportStatusEnum';
+
+const statusConfig = {
+    [ImportStatusEnum.Pending]: {
+        variant: 'secondary',
+        className: 'bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-100',
+    },
+    [ImportStatusEnum.Processing]: {
+        variant: 'default',
+        className: 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-100 animate-pulse',
+    },
+    [ImportStatusEnum.Completed]: {
+        variant: 'default',
+        className: 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-100',
+    },
+    [ImportStatusEnum.Failed]: {
+        variant: 'destructive',
+        className: 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-100',
+    },
+    [ImportStatusEnum.Partial]: {
+        variant: 'default',
+        className: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-100',
+    },
+};
+
+export function ImportStatusBadge({ status }) {
+    const config = statusConfig[status] || statusConfig[ImportStatusEnum.Pending];
+
+    return (
+        <Badge variant={config.variant} className={config.className}>
+            {getImportStatusLabel(status)}
+        </Badge>
+    );
+}
