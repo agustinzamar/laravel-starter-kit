@@ -6,7 +6,7 @@ import { Card, CardContent } from '@/components/ui/card.jsx';
 import { Input } from '@/components/ui/input.jsx';
 import { Label } from '@/components/ui/label.jsx';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select.jsx';
-import { RoleEnum } from '@/enums/RoleEnum.js';
+import { PermissionEnum } from '@/enums/RoleEnum.js';
 import { useInitials } from '@/hooks/use-initials.jsx';
 import AppLayout from '@/layouts/app-layout.jsx';
 import { Head, router, useForm } from '@inertiajs/react';
@@ -21,7 +21,7 @@ const breadcrumbs = [
     },
 ];
 
-const roleOptions = [{ value: RoleEnum.ADMIN, label: 'Administrador' }];
+const roleOptions = [{ value: PermissionEnum.ADMIN, label: 'Administrador' }];
 
 export default function UsersEdit({ user }) {
     const getInitials = useInitials();

@@ -1,7 +1,7 @@
 import { Permission } from '@/components/auth/permission.jsx';
 import { DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator } from '@/components/ui/dropdown-menu';
 import { UserInfo } from '@/components/user-info';
-import { RoleEnum } from '@/enums/RoleEnum.js';
+import { PermissionEnum } from '@/enums/RoleEnum.js';
 import { useMobileNavigation } from '@/hooks/use-mobile-navigation';
 import { Link } from '@inertiajs/react';
 import { IdCardIcon, LogOut, Settings } from 'lucide-react';

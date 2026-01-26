@@ -1,12 +1,12 @@
-# 📊 FeedLot - Data Processing & Visualization
+# 📊 Laravel Starter Kit
 
-FeedLot is a modern web application built with **Laravel 12**, **PHP 8.3**, **React**, **Inertia.js**, and **Tailwind CSS**. It is designed to process, manage, and visualize data related to feedlot operations. The app enables users to upload, analyze, and view feedlot data, providing insights and tools for efficient management.
+This project is a starter kit for Laravel applications that includes user authentication, role management, and a basic frontend setup using React and Tailwind CSS.
 
 ---
 
 ## 🛠️ Requisitos
 
-- PHP ^8.3
+- PHP ^8.4
 - Node.js ^22
 - MySQL 8+ (o SQLite para desarrollo)
 - Composer ^2.5.5
@@ -33,7 +33,7 @@ FeedLot is a modern web application built with **Laravel 12**, **PHP 8.3**, **Re
 3. Ejecuta el comando `npm install`
 4. Ejecuta el comando `php artisan key:generate`
 5. Ejecuta el comando `php artisan storage:link`
-6. Configura los datos del usuario Administrador en el archivo .env usando las variables `ADMIN_EMAIL` y `ADMIN_PASSWORD`
+6. Configura los datos del usuario Administrador en el archivo .env usando las variables `SUPERADMIN_NAME`, `SUPERADMIN_EMAIL` y `SUPERADMIN_PASSWORD`
 7. Los siguientes 2 pasos nos permiten conectarnos a una base de datos SQLite local. Para usar una base de datos diferente, modifica
    las siguientes variables en el archivo .env con los datos correspondientes:
     - DB_CONNECTION

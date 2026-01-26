@@ -1,11 +1,11 @@
 import { Badge } from '@/components/ui/badge.jsx';
-import { RoleEnum } from '@/enums/RoleEnum';
+import { PermissionEnum } from '@/enums/RoleEnum';
 import { cn } from '@/lib/utils.js';
 import * as React from 'react';
 
 function getRoleColorClass(roleName) {
     switch (roleName) {
-        case RoleEnum.ADMIN:
+        case PermissionEnum.ADMIN:
             return 'bg-blue-100 text-blue-800 border-blue-200';
         default:
             return 'bg-gray-100 text-gray-800 border-gray-200';

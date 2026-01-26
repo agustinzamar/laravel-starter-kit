@@ -1,7 +1,7 @@
 import { AdminDashboard } from '@/components/dashboard/admin-dashboard.jsx';
 import Heading from '@/components/heading.jsx';
 import { Button } from '@/components/ui/button.jsx';
-import { RoleEnum } from '@/enums/RoleEnum.js';
+import { PermissionEnum } from '@/enums/RoleEnum.js';
 import AppLayout from '@/layouts/app-layout.jsx';
 import { hasPermission } from '@/lib/auth.js';
 import { Head, Link } from '@inertiajs/react';
@@ -34,7 +34,7 @@ export default function Dashboard({ auth: { user } }) {
                     </Link>
                 </div>
             </div>
-            {hasPermission(user, [RoleEnum.ADMIN]) && <AdminDashboard />}
+            {hasPermission(user, [PermissionEnum.ADMIN]) && <AdminDashboard />}
         </div>
     );
 }
