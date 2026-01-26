@@ -23,4 +23,3 @@ yarn-error.log
 /.vscode
 /.zed
 pnpm-lock.yaml
-package-lock.json
