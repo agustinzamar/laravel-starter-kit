@@ -61,7 +61,7 @@ const RoleTableRow = ({ data: role }) => (
             <span className="block max-w-lg text-wrap">{role.permissions.map((p) => p.display_name).join(', ')}</span>
         </TableCell>
         <TableCell className="text-right !text-nowrap">
-            <Permission validPermissions={[PermissionEnum.RolesEdit]}>
+            <Permission validPermissions={[PermissionEnum.RolesUpdate]}>
                 <Link href={route('roles.edit', role.id)} prefetch>
                     <Button size="sm" variant="ghost">
                         <PencilIcon />

@@ -74,7 +74,7 @@ const UserTableRow = ({ data: user }) => {
                 <div className="flex flex-wrap gap-1">{user.roles?.join(', ')}</div>
             </TableCell>
             <TableCell className="text-right !text-nowrap">
-                <Permission validPermissions={[PermissionEnum.UsersEdit]}>
+                <Permission validPermissions={[PermissionEnum.UsersUpdate]}>
                     <Link href={route('users.edit', user)} prefetch>
                         <Button size="sm" variant="ghost">
                             <PencilIcon />

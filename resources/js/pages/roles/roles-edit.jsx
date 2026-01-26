@@ -1,3 +1,4 @@
+import HeadingSmall from '@/components/heading-small.jsx';
 import { Pagination } from '@/components/pagination.jsx';
 import RoleForm from '@/components/roles/role-form.jsx';
 import { Avatar, AvatarImage } from '@/components/ui/avatar.jsx';
@@ -5,7 +6,6 @@ import { Button } from '@/components/ui/button.jsx';
 import { Card } from '@/components/ui/card.jsx';
 import { Label } from '@/components/ui/label.jsx';
 import { SearchSelect, SearchSelectItem } from '@/components/ui/search-select.jsx';
-import { PermissionEnum } from '@/enums/PermissionEnum';
 import AppLayout from '@/layouts/app-layout';
 import SecurityLayout from '@/layouts/security-layout.jsx';
 import { Head, Link, router } from '@inertiajs/react';
@@ -24,6 +24,7 @@ const breadcrumbs = [
 export default function RolesEdit({ role, users, availableUsers }) {
     const initialValues = {
         name: role.name,
+        display_name: role.display_name,
         permissions: role.permissions.map((p) => p.name),
     };
 
@@ -46,18 +47,12 @@ export default function RolesEdit({ role, users, availableUsers }) {
     return (
         <SecurityLayout>
             <Head title="Editar rol" />
-            <div className="mb-4">
-                <h1 className="text-2xl font-bold">Editar Rol</h1>
-            </div>
+
+            <HeadingSmall title="Editar rol" description="Modificá los permisos y usuarios asignados a este rol." />
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 <div className="lg:col-span-2">
-                    <RoleForm
-                        initialValues={initialValues}
-                        permissions={Object.values(PermissionEnum)}
-                        submitRoute={route('roles.update', role.id)}
-                        method="put"
-                    />
+                    <RoleForm initialValues={initialValues} submitRoute={route('roles.update', role.id)} method="put" />
                 </div>
 
                 <aside className="lg:col-span-1">

@@ -15,14 +15,14 @@ const breadcrumbs = [
     },
 ];
 
-export default function RolesCreate({ permissions }) {
+export default function RolesCreate() {
     return (
         <SecurityLayout>
             <Head title="Crear rol" />
 
             <HeadingSmall title="Crear rol" description="Asigná los permisos correspondientes al nuevo rol que vas a crear." />
 
-            <RoleForm permissions={permissions} submitRoute={route('roles.store')} method="post" />
+            <RoleForm submitRoute={route('roles.store')} method="post" />
         </SecurityLayout>
     );
 }

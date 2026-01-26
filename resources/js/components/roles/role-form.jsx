@@ -10,7 +10,7 @@ import React from 'react';
 export default function RoleForm({ initialValues = null, submitRoute, method = 'post', cancelHref = route('roles.index') }) {
     const { permissions } = usePage().props;
     const form = useForm({
-        display_name: initialValues?.name ?? '',
+        name: initialValues?.display_name ?? '',
         permissions: initialValues?.permissions ?? [],
     });
 
@@ -34,7 +34,7 @@ export default function RoleForm({ initialValues = null, submitRoute, method = '
                 <div>
                     <Label required>Nombre</Label>
                     <Input
-                        name="name"
+                        name="display_name"
                         value={form.data.name}
                         onChange={(e) => form.setData('name', e.target.value)}
                         aria-invalid={form.errors.name ? true : undefined}
