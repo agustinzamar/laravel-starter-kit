@@ -2,19 +2,27 @@
 
 declare(strict_types=1);
 
-use App\Enums\RoleEnum;
 use App\Models\User;
 
-use function Pest\Laravel\actingAs;
+it('shows users list for user with permission', function () {
+    $user = User::factory()->create();
+    $user->givePermission('users.view');
 
-test('Only Admin users can access the employees list', function (RoleEnum $role) {
-    $user = User::factory()->create()->addRole($role);
+    $response = $this->actingAs($user)->get(route('users.index'));
 
-    $response = actingAs($user)->get(route('users.index'));
+    $response->assertOk();
+});
 
-    if ($role === RoleEnum::ADMIN) {
-        $response->assertOk();
-    } else {
-        $response->assertForbidden();
-    }
-})->with('roles');
+it('redirects guest to login when accessing users list', function () {
+    $response = $this->get(route('users.index'));
+
+    $response->assertRedirectToRoute('login');
+});
+
+it('forbids user without permission when accessing users list', function () {
+    $user = User::factory()->create();
+
+    $response = $this->actingAs($user)->get(route('users.index'));
+
+    $response->assertForbidden();
+});

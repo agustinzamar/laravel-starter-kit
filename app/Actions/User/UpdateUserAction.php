@@ -10,17 +10,17 @@ class UpdateUserAction
 {
     public function handle(User $user, array $userData): User
     {
-        $role = $userData['role'] ?? null;
+        $roles = $userData['roles'] ?? [];
 
-        // Remove role from user data as it's not a User model field
-        unset($userData['role']);
+        // Remove roles from user data as it's not a User model field
+        unset($userData['roles']);
 
         // Update user data
         $user->update($userData);
 
-        // Handle role assignment if provided
-        if ($role) {
-            $user->syncRoles([$role]);
+        // Handle roles assignment if provided
+        if (! empty($roles)) {
+            $user->syncRoles($roles);
         }
 
         return $user->refresh();

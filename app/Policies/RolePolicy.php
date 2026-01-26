@@ -39,7 +39,7 @@ class RolePolicy
      */
     public function update(User $user, Role $role): bool
     {
-        return $user->hasPermission(PermissionEnum::RolesEdit->value);
+        return $user->hasPermission(PermissionEnum::RolesUpdate->value);
     }
 
     /**
@@ -47,6 +47,6 @@ class RolePolicy
      */
     public function delete(User $user, Role $role): bool
     {
-        return $user->hasPermission(PermissionEnum::RolesEdit->value);
+        return $user->hasPermission(PermissionEnum::RolesDelete->value);
     }
 }

@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Http\Requests\User;
 
-use App\Models\User;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -16,7 +15,7 @@ class UpdateUserRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return auth()->user()->can('update', User::class);
+        return auth()->user()->can('update', $this->route('user'));
     }
 
     /**
@@ -40,7 +39,8 @@ class UpdateUserRequest extends FormRequest
                 'max:255',
                 Rule::unique('users', 'email')->ignore($this->route('user')),
             ],
-            'role' => 'nullable|string|exists:roles,name',
+            'roles' => 'required|array|min:1',
+            'roles.*' => 'string|exists:roles,name',
         ];
     }
 }

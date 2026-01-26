@@ -29,7 +29,8 @@ class StoreUserRequest extends FormRequest
             'name' => 'required|string|max:255',
             'dni' => 'required|string|digits:8|unique:users,dni',
             'email' => 'required|email|max:255|unique:users,email',
-            'role' => 'nullable|string|exists:roles,name',
+            'roles' => 'required|array|min:1',
+            'roles.*' => 'string|exists:roles,name',
         ];
     }
 }

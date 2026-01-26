@@ -38,7 +38,7 @@ class UserPolicy
      */
     public function update(User $user, User $model): bool
     {
-        return $user->hasPermission(PermissionEnum::UsersEdit->value);
+        return $user->hasPermission(PermissionEnum::UsersUpdate->value);
     }
 
     /**
@@ -46,7 +46,7 @@ class UserPolicy
      */
     public function delete(User $user, User $model): bool
     {
-        return $user->hasPermission(PermissionEnum::UsersEdit->value);
+        return $user->hasPermission(PermissionEnum::UsersDelete->value);
     }
 
     /**

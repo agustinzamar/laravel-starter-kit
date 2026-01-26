@@ -11,19 +11,19 @@ class CreateUserAction
 {
     public function handle(array $userData): User
     {
-        $role = $userData['role'] ?? null;
+        $roles = $userData['roles'] ?? [];
 
         // Set password as DNI and hash it manually
         $userData['password'] = Hash::make($userData['dni']);
 
-        // Remove role from user data as it's not a User model field
-        unset($userData['role']);
+        // Remove roles from user data as it's not a User model field
+        unset($userData['roles']);
 
         $user = User::create($userData);
 
-        // Assign role if provided
-        if ($role) {
-            $user->addRole($role);
+        // Assign roles if provided
+        if (! empty($roles)) {
+            $user->syncRoles($roles);
         }
 
         return $user;

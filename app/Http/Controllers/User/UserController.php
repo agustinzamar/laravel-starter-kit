@@ -40,8 +40,6 @@ class UserController extends Controller
 
     public function store(StoreUserRequest $request, CreateUserAction $createUserAction)
     {
-        Gate::authorize('create', User::class);
-
         try {
             $user = $createUserAction->handle($request->validated());
 
@@ -68,8 +66,6 @@ class UserController extends Controller
 
     public function update(UpdateUserRequest $request, User $user, UpdateUserAction $updateUserAction)
     {
-        Gate::authorize('update', $user);
-
         try {
             $updateUserAction->handle($user, $request->validated());
 

@@ -9,24 +9,28 @@ enum PermissionEnum: string
     /* ---------- [ Users ] ---------- */
     case UsersView = 'users.view';
     case UsersCreate = 'users.create';
-    case UsersEdit = 'users.edit';
+    case UsersUpdate = 'users.update';
+    case UsersDelete = 'users.delete';
     case UsersRestore = 'users.restore';
 
     /* ---------- [ Roles ] ---------- */
     case RolesView = 'roles.view';
     case RolesCreate = 'roles.create';
-    case RolesEdit = 'roles.edit';
+    case RolesUpdate = 'roles.update';
+    case RolesDelete = 'roles.delete';
 
     public function displayName(): string
     {
         return match ($this) {
             self::UsersView => 'Ver Usuarios',
             self::UsersCreate => 'Crear Usuarios',
-            self::UsersEdit => 'Editar Usuarios',
+            self::UsersUpdate => 'Editar Usuarios',
+            self::UsersDelete => 'Eliminar Usuarios',
             self::UsersRestore => 'Restaurar Usuarios',
             self::RolesView => 'Ver Roles',
             self::RolesCreate => 'Crear Roles',
-            self::RolesEdit => 'Editar Roles',
+            self::RolesUpdate => 'Editar Roles',
+            self::RolesDelete => 'Eliminar Roles',
         };
     }
 
@@ -35,12 +39,14 @@ enum PermissionEnum: string
         return match ($this) {
             self::UsersView,
             self::UsersCreate,
-            self::UsersEdit,
+            self::UsersUpdate,
+            self::UsersDelete,
             self::UsersRestore => 'users',
 
             self::RolesView,
             self::RolesCreate,
-            self::RolesEdit => 'roles',
+            self::RolesUpdate,
+            self::RolesDelete => 'roles',
         };
     }
 
