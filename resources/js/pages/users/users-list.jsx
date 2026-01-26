@@ -71,7 +71,7 @@ const UserTableRow = ({ data: user }) => {
             <TableCell>{user.dni}</TableCell>
             <TableCell>{user.email}</TableCell>
             <TableCell>
-                <div className="flex flex-wrap gap-1">{user.roles?.join(', ')}</div>
+                <div className="flex flex-wrap gap-1">{user.roles?.map((x) => x.display_name).join(', ')}</div>
             </TableCell>
             <TableCell className="text-right !text-nowrap">
                 <Permission validPermissions={[PermissionEnum.UsersUpdate]}>
