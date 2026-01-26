@@ -1,3 +1,5 @@
+import { Permission } from '@/components/auth/permission.jsx';
+import AvatarUpload from '@/components/avatar-upload';
 import HeadingSmall from '@/components/heading-small.jsx';
 import InputError from '@/components/input-error.jsx';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar.jsx';
@@ -6,6 +8,7 @@ import { Card, CardContent } from '@/components/ui/card.jsx';
 import { Checkbox } from '@/components/ui/checkbox.jsx';
 import { Input } from '@/components/ui/input.jsx';
 import { Label } from '@/components/ui/label.jsx';
+import { PermissionEnum } from '@/enums/PermissionEnum.js';
 import { useInitials } from '@/hooks/use-initials.jsx';
 import AppLayout from '@/layouts/app-layout.jsx';
 import SecurityLayout from '@/layouts/security-layout.jsx';
@@ -22,13 +25,13 @@ const breadcrumbs = [
 ];
 
 export default function UsersEdit({ user, roles = [] }) {
-    const getInitials = useInitials();
     const form = useForm({
         name: user.name || '',
         dni: user.dni || '',
         email: user.email || '',
         roles: user.roles?.map((r) => r.name) || [],
     });
+    const getInitials = useInitials();
 
     const toggleRole = (roleName) => {
         const currentRoles = form.data.roles;
@@ -56,12 +59,18 @@ export default function UsersEdit({ user, roles = [] }) {
             </div>
 
             <div className="w-full flex flex-col gap-2">
-                <div className="max-w-md mx-auto mb-4">
-                    <Avatar className="size-24 lg:size-32">
-                        <AvatarImage src={user.avatar} alt={user.name} />
-                        <AvatarFallback>{getInitials(user.name)}</AvatarFallback>
-                    </Avatar>
-                </div>
+                <Permission
+                    validPermissions={[PermissionEnum.UsersUpdate]}
+                    fallback={
+                        <Avatar>
+                            <AvatarImage src={user.avatar} alt={user.name} />
+                            <AvatarFallback>{getInitials(user.name)}</AvatarFallback>
+                        </Avatar>
+                    }
+                >
+                    <AvatarUpload user={user} />
+                </Permission>
+
                 <form onSubmit={handleSubmit} className="w-full">
                     <Card>
                         <CardContent>

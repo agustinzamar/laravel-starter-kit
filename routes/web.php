@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::middleware(['auth'])->group(function () {
     Route::get('', DashboardController::class)->name('dashboard');
-    Route::post('avatar', AvatarController::class)->name('avatar.update');
+    Route::post('avatar/{user?}', AvatarController::class)->name('avatar.update');
     Route::delete('notifications/{notification?}', NotificationsController::class)->name('notifications.destroy');
 
     /* ---------- [ Employees ] ---------- */

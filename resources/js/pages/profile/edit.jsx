@@ -1,3 +1,4 @@
+import AvatarUpload from '@/components/avatar-upload';
 import HeadingSmall from '@/components/heading-small';
 import InputError from '@/components/input-error';
 import { Button } from '@/components/ui/button';
@@ -36,7 +37,7 @@ export default function Edit({ mustVerifyEmail, status }) {
             <Head title="Configuración del perfil" />
 
             <ProfileLayout>
-                <div className="flex items-center justify-between">{/*<ProfilePictureUpload user={auth.user} />*/}</div>
+                <AvatarUpload user={auth.user} />
 
                 <div className="space-y-6">
                     <HeadingSmall title="Información del perfil" description="Actualiza tu nombre y dirección de correo electrónico" />
