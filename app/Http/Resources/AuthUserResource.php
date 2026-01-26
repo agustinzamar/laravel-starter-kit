@@ -27,6 +27,7 @@ class AuthUserResource extends JsonResource
             'name' => $this->name,
             'email' => $this->email,
             'permissions' => PermissionResource::collection($this->allPermissions()),
+            'avatar' => $this->avatar,
         ];
     }
 }
