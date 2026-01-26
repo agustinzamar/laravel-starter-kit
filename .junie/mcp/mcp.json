@@ -2,7 +2,19 @@
     "mcpServers": {
         "laravel-boost": {
             "command": "/Users/agustin/Library/Application Support/Herd/bin/php84",
-            "args": ["/Users/agustin/Documents/repos/jujuymodels/artisan", "boost:mcp"]
+            "args": [
+                "/Users/agustin/Documents/repos/canada-humeda/artisan",
+                "boost:mcp"
+            ]
+        },
+        "herd": {
+            "command": "/Users/agustin/Library/Application Support/Herd/bin/php84",
+            "args": [
+                "/Applications/Herd.app/Contents/Resources/herd-mcp.phar"
+            ],
+            "env": {
+                "SITE_PATH": "/Users/agustin/Documents/repos/canada-humeda"
+            }
         }
     }
 }
