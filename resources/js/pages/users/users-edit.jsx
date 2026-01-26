@@ -17,7 +17,7 @@ const breadcrumbs = [
         href: route('users.index'),
     },
     {
-        title: 'Perfil de Usuario',
+        title: 'Modificar Usuario',
     },
 ];
 
@@ -52,7 +52,7 @@ export default function UsersEdit({ user, roles = [] }) {
             <Head title="Modificar Usuario" />
 
             <div className="mb-4">
-                <HeadingSmall title="Perfil de usuario" description="Modifica los datos del usuario en el formulario a continuación." />
+                <HeadingSmall title="Modificar usuario" description="Modifica los datos del usuario en el formulario a continuación." />
             </div>
 
             <div className="w-full flex flex-col gap-2">
