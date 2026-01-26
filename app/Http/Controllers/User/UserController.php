@@ -11,6 +11,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\User\ListUsersRequest;
 use App\Http\Requests\User\StoreUserRequest;
 use App\Http\Requests\User\UpdateUserRequest;
+use App\Models\Role;
 use App\Models\User;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Log;
@@ -32,7 +33,9 @@ class UserController extends Controller
     {
         Gate::authorize('create', User::class);
 
-        return inertia('users/users-create');
+        return inertia('users/users-create', [
+            'roles' => Role::select(['name', 'display_name'])->get(),
+        ]);
     }
 
     public function store(StoreUserRequest $request, CreateUserAction $createUserAction)
@@ -59,6 +62,7 @@ class UserController extends Controller
 
         return inertia('users/users-edit', [
             'user' => $user->append('avatar')->load('roles'),
+            'roles' => Role::select(['name', 'display_name'])->get(),
         ]);
     }
 

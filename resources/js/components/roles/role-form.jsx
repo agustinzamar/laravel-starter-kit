@@ -3,43 +3,12 @@ import { Card } from '@/components/ui/card.jsx';
 import { Checkbox } from '@/components/ui/checkbox.jsx';
 import { Input } from '@/components/ui/input.jsx';
 import { Label } from '@/components/ui/label.jsx';
-import { PermissionEnum } from '@/enums/PermissionEnum'; // use the project's PermissionEnum
-import { PermissionLabels } from '@/enums/PermissionLabels'; // explicit Spanish labels per permission
 import { cn } from '@/lib/utils';
-import { router, useForm } from '@inertiajs/react';
+import { router, useForm, usePage } from '@inertiajs/react';
 import React from 'react';
 
-// Keep only the minimal spanish entity label function used for group titles
-function spanishEntityLabel(entity) {
-    if (!entity) return '';
-    const map = {
-        users: 'Usuarios',
-        roles: 'Roles',
-        others: 'Otros',
-    };
-    // normalize separators
-    const cleaned = entity.replace(/[_-]/g, ' ');
-    return map[entity.toLowerCase()] ?? cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
-}
-
-// Minimal normalization: accept string or {name,label} and prefer PermissionLabels
-function normalizePermission(p) {
-    if (!p) return { name: '', label: '' };
-    if (typeof p === 'string') {
-        const name = p;
-        const label = PermissionLabels[name] ?? name;
-        return { name, label };
-    }
-    if (typeof p === 'object') {
-        const name = p.name ?? '';
-        const label = p.label ?? PermissionLabels[name] ?? name;
-        return { name, label };
-    }
-    const name = String(p);
-    return { name, label: PermissionLabels[name] ?? name };
-}
-
 export default function RoleForm({ initialValues = null, submitRoute, method = 'post', cancelHref = route('roles.index') }) {
+    const { permissions } = usePage().props;
     const form = useForm({
         name: initialValues?.name ?? '',
         permissions: initialValues?.permissions ?? [],
@@ -58,16 +27,6 @@ export default function RoleForm({ initialValues = null, submitRoute, method = '
         }
         form.post(submitRoute, { preserveScroll: true });
     }
-
-    // Group permissions by entity (prefix before first dot) using the project PERMISSION enum
-    const sourcePermissions = Array.isArray(PermissionEnum) ? PermissionEnum : Object.values(PermissionEnum || {});
-    const grouped = sourcePermissions.reduce((acc, p) => {
-        const { name, label } = normalizePermission(p);
-        const entity = (name || '').split('.')[0] || 'otros';
-        if (!acc[entity]) acc[entity] = [];
-        acc[entity].push({ name, label });
-        return acc;
-    }, {});
 
     return (
         <Card className="w-full p-6">
@@ -92,24 +51,23 @@ export default function RoleForm({ initialValues = null, submitRoute, method = '
                     <Label required>Permisos</Label>
 
                     <div className="mt-2">
-                        {Object.keys(grouped).map((entity) => (
-                            <div key={entity} className="mb-4">
-                                <h4 className="text-sm font-medium">{spanishEntityLabel(entity)}</h4>
-                                <p className="text-muted-foreground text-xs mb-2">
-                                    Permisos relacionados con {spanishEntityLabel(entity).toLowerCase()}.
-                                </p>
+                        {permissions.map((group) => (
+                            <div key={group.name} className="mb-4">
+                                <h4 className="text-sm font-medium">{group.display_name}</h4>
+                                <p className="text-muted-foreground text-xs mb-2">Permisos relacionados con {group.display_name.toLowerCase()}.</p>
                                 <div className="grid grid-cols-2 gap-2">
-                                    {grouped[entity].map((p) => (
-                                        <label key={p.name} className={cn('flex items-center gap-2')}>
-                                            <Checkbox
-                                                checked={form.data.permissions.includes(p.name)}
-                                                onCheckedChange={() => togglePermission(p.name)}
-                                                value={p.name}
-                                                aria-label={p.label}
-                                            />
-                                            <span className="text-sm select-none">{p.label}</span>
-                                        </label>
-                                    ))}
+                                    {Array.isArray(group.permissions) &&
+                                        group.permissions.map((p) => (
+                                            <label key={p.value} className={cn('flex items-center gap-2')}>
+                                                <Checkbox
+                                                    checked={form.data.permissions.includes(p.value)}
+                                                    onCheckedChange={() => togglePermission(p.value)}
+                                                    value={p.value}
+                                                    aria-label={p.display_name}
+                                                />
+                                                <span className="text-sm select-none">{p.display_name}</span>
+                                            </label>
+                                        ))}
                                 </div>
                             </div>
                         ))}

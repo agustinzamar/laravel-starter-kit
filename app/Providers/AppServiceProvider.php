@@ -28,7 +28,6 @@ final class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->bootJsonResource();
-
         $this->configureRedirectResponse();
         $this->configureTestResponse();
     }

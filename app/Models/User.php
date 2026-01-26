@@ -14,12 +14,15 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laratrust\Contracts\LaratrustUser;
 use Laratrust\Traits\HasRolesAndPermissions;
+use Spatie\MediaLibrary\HasMedia;
+use Spatie\MediaLibrary\InteractsWithMedia;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
-class User extends Authenticatable implements LaratrustUser
+class User extends Authenticatable implements HasMedia, LaratrustUser
 {
     use HasFactory;
     use HasRolesAndPermissions;
+    use InteractsWithMedia;
     use Notifiable;
     use SoftDeletes;
 

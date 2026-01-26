@@ -3,13 +3,11 @@
 declare(strict_types=1);
 
 use App\Enums\PermissionEnum;
-use App\Enums\RoleEnum;
 use App\Models\Permission;
 use App\Models\Role;
 use App\Models\User;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Schema;
 
 class LaratrustSetupTables extends Migration
@@ -77,28 +75,27 @@ class LaratrustSetupTables extends Migration
         });
 
         foreach (PermissionEnum::cases() as $enum) {
-            Permission::firstOrCreate(['name' => $enum->value]);
+            Permission::firstOrCreate([
+                'name' => $enum->value,
+                'display_name' => $enum->displayName(),
+            ]);
         }
 
         $adminRole = Role::firstOrCreate([
-            'id' => RoleEnum::ADMIN->getId(),
-            'name' => RoleEnum::ADMIN->value,
-            'display_name' => RoleEnum::ADMIN->getDisplayName(),
+            'name' => 'superadmin',
+            'display_name' => 'SupeAdmin',
             'description' => 'Rol con todos los permisos del sistema',
         ]);
 
-        $permissions = Permission::all();
-        $adminRole->permissions()->sync($permissions->pluck('id')->toArray());
-
-        // TODO: Crear usuario administrador desde variables de entorno
         $adminUser = User::firstOrCreate([
-            'email' => 'admin@example.com',
+            'email' => config('auth.superadmin.email'),
         ], [
-            'name' => 'Usuario Administrador',
-            'password' => Hash::make('password'),
+            'name' => config('auth.superadmin.name'),
+            'password' => config('auth.superadmin.password'),
         ]);
 
-        $adminUser->addRole(RoleEnum::ADMIN);
+        $adminRole->permissions()->sync(Permission::all()->pluck('id')->toArray());
+        $adminUser->addRole($adminRole);
     }
 
     /**

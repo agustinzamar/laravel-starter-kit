@@ -1,6 +1,4 @@
-import AppLogoHorizontal from '@/components/app-logo-horizontal.jsx';
 import AppLogo from '@/components/app-logo.jsx';
-import Image from '@assets/login-side-image.jpg';
 import { Link } from '@inertiajs/react';
 
 export default function AuthSplitLayout({ children, title, description }) {
@@ -17,7 +15,7 @@ export default function AuthSplitLayout({ children, title, description }) {
                     }}
                 />
                 <Link href={route('home')} className="relative z-20 flex items-center text-lg font-medium">
-                    <AppLogoHorizontal />
+                    <AppLogo />
                 </Link>
             </div>
             <div className="mx-auto flex h-full w-full lg:p-8">

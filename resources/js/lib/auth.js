@@ -14,7 +14,7 @@ export const hasPermission = (user, validPermissions = []) => {
     let allows = false;
 
     for (const permission of validPermissions) {
-        if (user.permissions.map((x) => x).includes(permission)) {
+        if (user.permissions.map((x) => x.name).includes(permission)) {
             allows = true;
         }
     }

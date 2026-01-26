@@ -1,5 +1,14 @@
-import { cn } from '@/lib/utils.js';
+import AppLogoIcon from '@/components/app-logo-icon.jsx';
 
-export default function AppLogoHorizontal({ className }) {
-    return <div className={cn('flex w-full h-full', className)}>Feedlot</div>;
+export default function AppLogoHorizontal() {
+    return (
+        <div className="flex items-center gap-2">
+            <div className="flex aspect-square size-8 items-center justify-center rounded-md bg-sidebar-primary text-sidebar-primary-foreground">
+                <AppLogoIcon className="size-5 fill-current text-white dark:text-black" />
+            </div>
+            <div className="ml-1 grid flex-1 text-left text-sm">
+                <span className="mb-0.5 truncate leading-tight font-semibold">Laravel Starter Kit</span>
+            </div>
+        </div>
+    );
 }

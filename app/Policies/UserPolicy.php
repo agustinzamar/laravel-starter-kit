@@ -38,7 +38,7 @@ class UserPolicy
      */
     public function update(User $user, User $model): bool
     {
-        return $user->hasPermission(PermissionEnum::UsersUpdate->value);
+        return $user->hasPermission(PermissionEnum::UsersEdit->value);
     }
 
     /**
@@ -46,7 +46,7 @@ class UserPolicy
      */
     public function delete(User $user, User $model): bool
     {
-        return $user->hasPermission(PermissionEnum::UsersDelete->value);
+        return $user->hasPermission(PermissionEnum::UsersEdit->value);
     }
 
     /**
@@ -55,13 +55,5 @@ class UserPolicy
     public function restore(User $user, User $model): bool
     {
         return $user->hasPermission(PermissionEnum::UsersRestore->value);
-    }
-
-    /**
-     * Determine whether the user can permanently delete the model.
-     */
-    public function forceDelete(User $user, User $model): bool
-    {
-        return false;
     }
 }

@@ -5,8 +5,8 @@ import { Card, CardContent } from '@/components/ui/card.jsx';
 import { Input } from '@/components/ui/input.jsx';
 import { Label } from '@/components/ui/label.jsx';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select.jsx';
-import { PermissionEnum } from '@/enums/RoleEnum.js';
 import AppLayout from '@/layouts/app-layout.jsx';
+import SecurityLayout from '@/layouts/security-layout.jsx';
 import { Head, router, useForm } from '@inertiajs/react';
 
 const breadcrumbs = [
@@ -20,9 +20,7 @@ const breadcrumbs = [
     },
 ];
 
-const roleOptions = [{ value: PermissionEnum.ADMIN, label: 'Administrador' }];
-
-export default function UsersCreate() {
+export default function UsersCreate({ roles = [] }) {
     const form = useForm({
         name: '',
         dni: '',
@@ -36,7 +34,7 @@ export default function UsersCreate() {
     };
 
     return (
-        <div>
+        <SecurityLayout>
             <Head title="Crear usuario" />
 
             <div className="mb-4">
@@ -86,9 +84,9 @@ export default function UsersCreate() {
                                         <SelectValue placeholder="Selecciona un rol" />
                                     </SelectTrigger>
                                     <SelectContent>
-                                        {roleOptions.map((role) => (
-                                            <SelectItem key={role.value} value={role.value}>
-                                                {role.label}
+                                        {roles.map((role) => (
+                                            <SelectItem key={role.name} value={role.name}>
+                                                {role.display_name}
                                             </SelectItem>
                                         ))}
                                     </SelectContent>
@@ -108,7 +106,7 @@ export default function UsersCreate() {
                     </Button>
                 </div>
             </form>
-        </div>
+        </SecurityLayout>
     );
 }
 

@@ -38,17 +38,13 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request): array
     {
-        $shared = [
+        return [
             ...parent::share($request),
             'auth' => [
                 'user' => $this->resolveUser($request),
             ],
             'messages' => fn () => $request->session()->get('messages', []),
         ];
-
-        // ...existing code...
-
-        return $shared;
     }
 
     /* ---------- [ Private functions ] ---------- */

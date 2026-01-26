@@ -15,16 +15,18 @@ class AuthUserResource extends JsonResource
 {
     /**
      * Transform the resource into an array.
-     *
-     * @return array<string, mixed>
      */
     public function toArray(Request $request): array
     {
+        if (! $request->user()) {
+            return [];
+        }
+
         return [
+            'id' => $this->id,
             'name' => $this->name,
             'email' => $this->email,
-            'permissions' => $this->allPermissions()->pluck('name'),
-            'avatar' => $this->avatar,
+            'permissions' => PermissionResource::collection($this->allPermissions()),
         ];
     }
 }

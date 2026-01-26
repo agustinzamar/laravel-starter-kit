@@ -1,6 +1,5 @@
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert.jsx';
 import { usePage } from '@inertiajs/react';
-import { AnimatePresence, motion } from 'framer-motion';
 import { AlertCircleIcon, CheckCircle2Icon } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
@@ -42,39 +41,25 @@ export const Messages = () => {
     }, [messages]);
 
     return (
-        <AnimatePresence>
+        <div>
             {visibleMessages.success && messages.success && (
-                <motion.div
-                    initial={{ opacity: 0, y: -20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -20 }}
-                    transition={{ duration: 0.3 }}
-                >
-                    <div className="px-4 pt-4">
-                        <Alert variant="success">
-                            <CheckCircle2Icon className="h-4 w-4" />
-                            <AlertTitle>Operación exitosa</AlertTitle>
-                            <AlertDescription>{messages.success}</AlertDescription>
-                        </Alert>
-                    </div>
-                </motion.div>
+                <div className="px-4 pt-4">
+                    <Alert variant="success">
+                        <CheckCircle2Icon className="h-4 w-4" />
+                        <AlertTitle>Operación exitosa</AlertTitle>
+                        <AlertDescription>{messages.success}</AlertDescription>
+                    </Alert>
+                </div>
             )}
             {visibleMessages.error && messages.error && (
-                <motion.div
-                    initial={{ opacity: 0, y: -20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -20 }}
-                    transition={{ duration: 0.3 }}
-                >
-                    <div className="px-4 pt-4">
-                        <Alert variant="destructive">
-                            <AlertCircleIcon className="h-4 w-4" />
-                            <AlertTitle>Error</AlertTitle>
-                            <AlertDescription>{messages.error}</AlertDescription>
-                        </Alert>
-                    </div>
-                </motion.div>
+                <div className="px-4 pt-4">
+                    <Alert variant="destructive">
+                        <AlertCircleIcon className="h-4 w-4" />
+                        <AlertTitle>Error</AlertTitle>
+                        <AlertDescription>{messages.error}</AlertDescription>
+                    </Alert>
+                </div>
             )}
-        </AnimatePresence>
+        </div>
     );
 };

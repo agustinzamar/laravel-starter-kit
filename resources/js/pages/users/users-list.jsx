@@ -6,9 +6,9 @@ import { Datatable } from '@/components/ui/datatable/datatable.jsx';
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu.jsx';
 import { MoreActionsButton } from '@/components/ui/more-actions-button.jsx';
 import { TableCell, TableRow } from '@/components/ui/table.jsx';
-import RoleBadge from '@/components/users/role-badge.jsx';
 import { PermissionEnum } from '@/enums/PermissionEnum.js';
 import AppLayout from '@/layouts/app-layout.jsx';
+import SecurityLayout from '@/layouts/security-layout.jsx';
 import { Head, Link } from '@inertiajs/react';
 import { PencilIcon, PlusIcon, Trash2Icon } from 'lucide-react';
 
@@ -21,7 +21,7 @@ const breadcrumbs = [
 
 export default function UsersList({ users }) {
     return (
-        <div>
+        <SecurityLayout>
             <Head title="Usuarios" />
 
             <div className="mb-4">
@@ -49,7 +49,7 @@ export default function UsersList({ users }) {
                     </Permission>
                 }
             />
-        </div>
+        </SecurityLayout>
     );
 }
 
@@ -71,14 +71,10 @@ const UserTableRow = ({ data: user }) => {
             <TableCell>{user.dni}</TableCell>
             <TableCell>{user.email}</TableCell>
             <TableCell>
-                <div className="flex flex-wrap gap-1">
-                    {user.roles?.map((role) => (
-                        <RoleBadge key={role.name} role={role} />
-                    ))}
-                </div>
+                <div className="flex flex-wrap gap-1">{user.roles?.join(', ')}</div>
             </TableCell>
             <TableCell className="text-right !text-nowrap">
-                <Permission validPermissions={[PermissionEnum.UsersUpdate]}>
+                <Permission validPermissions={[PermissionEnum.UsersEdit]}>
                     <Link href={route('users.edit', user)} prefetch>
                         <Button size="sm" variant="ghost">
                             <PencilIcon />
