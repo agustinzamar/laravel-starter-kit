@@ -19,7 +19,7 @@ it('creates a role with valid data', function () {
 
     $response->assertRedirect();
 
-    $role = Role::where('name', 'TestRole')->first();
+    $role = Role::where('name', 'testrole')->first();
     expect($role)->not->toBeNull();
     sort($permissionNames);
     $dbPermissions = $role->permissions->pluck('name')->toArray();

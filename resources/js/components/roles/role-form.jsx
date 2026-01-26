@@ -10,7 +10,7 @@ import React from 'react';
 export default function RoleForm({ initialValues = null, submitRoute, method = 'post', cancelHref = route('roles.index') }) {
     const { permissions } = usePage().props;
     const form = useForm({
-        name: initialValues?.name ?? '',
+        display_name: initialValues?.name ?? '',
         permissions: initialValues?.permissions ?? [],
     });
 

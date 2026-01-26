@@ -19,7 +19,8 @@ it('updates a role with valid data', function () {
 
     $response->assertRedirect();
     $role->refresh();
-    expect($role->name)->toBe('UpdatedRole');
+    expect($role->display_name)->toBe('UpdatedRole');
+    expect($role->name)->toBe('updatedrole');
     sort($permissions);
     $dbPermissions = $role->permissions->pluck('name')->toArray();
     sort($dbPermissions);
